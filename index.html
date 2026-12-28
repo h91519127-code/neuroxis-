@@ -7,7 +7,9 @@
   <meta name="theme-color" content="#050510">
   <meta name="description" content="NEUROXIS - Beyond Human Thinking">
   <title>NEUROXIS | Beyond Human Thinking</title>
+
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
 
@@ -33,5 +35,15 @@
   </div>
 
   <script src="script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => console.log("Offline setup:", error));
+      });
+    }
+  </script>
+
 </body>
 </html>
