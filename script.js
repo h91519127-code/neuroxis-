@@ -172,7 +172,7 @@ function checkAnswer(selected, selectedButton) {
   }
 
   feedback.textContent += "\n" + q.explanation[language];
-
+saveProgress();
   document.getElementById("nextBtn").style.display = "inline-block";
   document.getElementById("nextBtn").onclick = () => {
     currentIndex++;
@@ -203,4 +203,21 @@ function openCategoryAgain() {
 
   if (category) openCategory(category.id);
   else showCategories();
+}
+function saveProgress() {
+  const category = categories.find(c =>
+    window.NEUROXIS_BANK[c.id] === currentGame
+  );
+
+  const progress = {
+    score: score,
+    currentIndex: currentIndex,
+    categoryId: category ? category.id : null,
+    language: language
+  };
+
+  localStorage.setItem(
+    "NEUROXIS_PROGRESS",
+    JSON.stringify(progress)
+  );
 }
