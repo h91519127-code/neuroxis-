@@ -83,9 +83,17 @@ function toggleLanguage() {
 }
 
 function openCategory(id) {
-  currentGame = window.NEUROXIS_BANK[id] || [];
+  const saved = JSON.parse(
+  localStorage.getItem("NEUROXIS_PROGRESS") || "null"
+);
+
+if (saved && saved.categoryId === id) {
+  currentIndex = Math.min(saved.currentIndex + 1, window.NEUROXIS_BANK[id].length);
+  score = saved.score || 0;
+} else {
   currentIndex = 0;
   score = 0;
+}
 
   if (currentGame.length === 0) {
     alert("Challenges coming soon!");
